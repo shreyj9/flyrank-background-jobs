@@ -1,0 +1,31 @@
+worker-1  | worker=2e23198a785c:1 status=ready
+worker-1  | job=ae2266a2-3ba3-4c2d-9a0a-178da8e95f3c status=succeeded attempts=1
+worker-1  | job=3d57db5e-60ad-42bf-98ed-dd5c1fca773d status=retrying attempts=1 error=RuntimeError: Simulated transient failure on attempt 1
+worker-1  | Traceback (most recent call last):
+worker-1  |   File "/app/worker.py", line 33, in process_one_job
+worker-1  |     raise RuntimeError(
+worker-1  |         f"Simulated transient failure on attempt {job['attempts']}"
+worker-1  |     )
+worker-1  | RuntimeError: Simulated transient failure on attempt 1
+worker-1  | job=3d57db5e-60ad-42bf-98ed-dd5c1fca773d status=retrying attempts=2 error=RuntimeError: Simulated transient failure on attempt 2
+worker-1  | Traceback (most recent call last):
+worker-1  |   File "/app/worker.py", line 33, in process_one_job
+worker-1  |     raise RuntimeError(
+worker-1  |         f"Simulated transient failure on attempt {job['attempts']}"
+worker-1  |     )
+worker-1  | RuntimeError: Simulated transient failure on attempt 2
+worker-1  | job=3d57db5e-60ad-42bf-98ed-dd5c1fca773d status=succeeded attempts=3
+worker-1  | job=ce78a147-9f52-4553-8ce0-234930beb598 status=retrying attempts=1 error=RuntimeError: Simulated transient failure on attempt 1
+worker-1  | Traceback (most recent call last):
+worker-1  |   File "/app/worker.py", line 33, in process_one_job
+worker-1  |     raise RuntimeError(
+worker-1  |         f"Simulated transient failure on attempt {job['attempts']}"
+worker-1  |     )
+worker-1  | RuntimeError: Simulated transient failure on attempt 1
+worker-1  | job=ce78a147-9f52-4553-8ce0-234930beb598 status=failed attempts=2 error=RuntimeError: Simulated transient failure on attempt 2
+worker-1  | Traceback (most recent call last):
+worker-1  |   File "/app/worker.py", line 33, in process_one_job
+worker-1  |     raise RuntimeError(
+worker-1  |         f"Simulated transient failure on attempt {job['attempts']}"
+worker-1  |     )
+worker-1  | RuntimeError: Simulated transient failure on attempt 2

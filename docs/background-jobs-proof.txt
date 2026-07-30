@@ -1,0 +1,6 @@
+unknown job -> 404
+normal submit -> 202 in 0.014s
+duplicate idempotency key -> same job in 0.014s
+normal job -> succeeded with structured result
+transient failure -> retried and succeeded on attempt 3
+permanent failure -> failed status and alert record
