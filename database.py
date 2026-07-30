@@ -71,7 +71,7 @@ def create_or_get_job(
     idempotency_key: str | None,
 ) -> tuple[dict[str, Any], bool]:
     job_id = uuid4()
-    effective_key = idempotency_key.strip() if idempotency_key else str(job_id)
+    effective_key = (idempotency_key or "").strip() or str(job_id)
     payload = {"text": text, "simulate_failures": simulate_failures}
 
     with connect() as connection:
